@@ -11,9 +11,42 @@ Sistema de gestión de la biblioteca "Lecturas para Todos" que permite visualiza
 * **API REST Mock (MSW):** Listado de géneros y libros (filtro por género, máximo 10 por género).
 * **API GraphQL Mock (MSW):** Usuarios con sus préstamos y prestatarios por libro.
 * **React Router:** Navegación entre Libros y Usuarios.
-* **Pruebas unitarias:** Jest + RTL + MSW (cobertura >80%).
-* **Pruebas E2E:** Cypress (5 pruebas, cobertura >50%).
+* **Pruebas unitarias:** Jest + RTL + MSW.
+* **Pruebas E2E:** Cypress.
 * **Linting:** ESLint configurado.
+
+## Estructura del proyecto
+biblioteca-solis-carolina-dry7123/
+├── src/
+│ ├── components/ # Navbar, LibroCard, UsuarioCard, PrestatariosLibro, Estado
+│ ├── pages/ # Libros, Usuarios
+│ ├── services/ # librosRest.js (REST), graphql.js (GraphQL)
+│ ├── mocks/ # data.js, handlers.js, browser.js, server.js
+│ ├── utils/ # fechas.js
+│ └── tests/ # Pruebas unitarias (Jest + RTL)
+├── cypress/
+│ └── e2e/ # Pruebas E2E (biblioteca.cy.js)
+├── capturas/ # Evidencias de pruebas
+├── public/
+│ └── mockServiceWorker.js
+├── cypress.config.js
+├── craco.config.js
+├── tailwind.config.js
+├── postcss.config.js
+└── package.json
+
+text
+
+## Endpoints de las APIs Mock
+
+### REST (MSW)
+* `GET /api/generos` → Lista de géneros con total de libros.
+* `GET /api/libros` → Listado de libros (máximo 10 por género).
+* `GET /api/libros?genero={genero}` → Libros filtrados por género.
+
+### GraphQL (MSW)
+* `query ObtenerUsuarios` → Usuarios con sus préstamos y libros.
+* `query ObtenerPrestatariosLibro($id: ID!)` → Prestatarios actuales de un libro.
 
 ## Tecnologías utilizadas
 * React
@@ -40,7 +73,22 @@ Sistema de gestión de la biblioteca "Lecturas para Todos" que permite visualiza
 ![Cypress E2E](./capturas/cypress-5-pruebas.png)
 
 ## Instalación y ejecución
-1. Clonar el repositorio:
-   ```bash
-   git clone https://github.com/carosolis45/biblioteca-solis-carolina-DRY7123.git
-   cd biblioteca-solis-carolina-dry7123
+```bash
+# 1. Clonar el repositorio
+git clone https://github.com/carosolis45/biblioteca-solis-carolina-DRY7123.git
+cd biblioteca-solis-carolina-DRY7123
+
+# 2. Instalar las dependencias
+npm install
+
+# 3. Ejecutar la aplicación
+npm start
+
+# 4. Ejecutar las pruebas unitarias con cobertura
+npm run test:coverage
+
+# 5. Ejecutar las pruebas E2E
+npm run e2e
+
+# 6. Ejecutar el linting
+npm run lint
