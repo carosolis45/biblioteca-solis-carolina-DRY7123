@@ -11,8 +11,8 @@ Sistema de gestión de la biblioteca "Lecturas para Todos" que permite visualiza
 * **API REST Mock (MSW):** Listado de géneros y libros (filtro por género, máximo 10 por género).
 * **API GraphQL Mock (MSW):** Usuarios con sus préstamos y prestatarios por libro.
 * **React Router:** Navegación entre Libros y Usuarios.
-* **Pruebas unitarias:** Jest + RTL + MSW.
-* **Pruebas E2E:** Cypress.
+* **Pruebas unitarias:** Jest + RTL + MSW (cobertura >85%).
+* **Pruebas E2E:** Cypress (5 pruebas, cobertura >85%).
 * **Linting:** ESLint configurado.
 
 ## Estructura del proyecto
@@ -60,8 +60,8 @@ text
 
 ## Evidencias
 
-**Pruebas unitarias (cobertura >80%)**
-![Cobertura unitaria](./capturas/cobertura-80.png)
+**Pruebas unitarias (6 suites, 11 pruebas, cobertura >85%)**
+![Cobertura unitaria](./capturas/cobertura-90.png)
 
 **Pruebas E2E con cobertura**
 ![Cobertura E2E](./capturas/resultadopruebasE2Econcobertura.png)
