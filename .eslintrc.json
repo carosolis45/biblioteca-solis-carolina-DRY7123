@@ -1,0 +1,33 @@
+{
+  "root": true,
+  "extends": ["react-app", "react-app/jest"],
+  "rules": {
+    "no-unused-vars": "error",
+    "no-console": "warn",
+    "eqeqeq": ["error", "always"],
+    "prefer-const": "error",
+    "no-var": "error",
+    "curly": ["error", "all"],
+    "react/jsx-key": "error",
+    "react/self-closing-comp": "error",
+    "react-hooks/rules-of-hooks": "error",
+    "react-hooks/exhaustive-deps": "error"
+  },
+  "overrides": [
+    {
+      "files": ["cypress/**/*.js", "cypress.config.js"],
+      "plugins": ["cypress"],
+      "env": { "cypress/globals": true },
+      "rules": {
+        "jest/valid-expect": "off",
+        "jest/expect-expect": "off",
+        "testing-library/await-async-utils": "off",
+        "no-console": "off"
+      }
+    },
+    {
+      "files": ["craco.config.js", "tailwind.config.js", "postcss.config.js"],
+      "env": { "node": true }
+    }
+  ]
+}
