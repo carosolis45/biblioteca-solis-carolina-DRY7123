@@ -1,14 +1,10 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router-dom';
+import { renderConProviders } from '../testUtils';
 import App from '../App';
 
 test('navega entre Libros y Usuarios', async () => {
-  render(
-    <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-      <App />
-    </MemoryRouter>
-  );
+  renderConProviders(<App />);
 
   const linkUsuarios = screen.getByRole('link', { name: 'Usuarios' });
   userEvent.click(linkUsuarios);
@@ -17,14 +13,7 @@ test('navega entre Libros y Usuarios', async () => {
 });
 
 test('muestra la página 404 en rutas desconocidas', () => {
-  render(
-    <MemoryRouter
-      initialEntries={['/no-existe']}
-      future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
-    >
-      <App />
-    </MemoryRouter>
-  );
+  renderConProviders(<App />, { ruta: '/no-existe' });
 
   expect(screen.getByText('404')).toBeInTheDocument();
 });

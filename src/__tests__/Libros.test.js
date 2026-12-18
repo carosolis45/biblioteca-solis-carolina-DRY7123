@@ -1,14 +1,10 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router-dom';
+import { renderConProviders } from '../testUtils';
 import Libros from '../pages/Libros';
 
 test('debe cargar los libros desde la API REST mock', async () => {
-  render(
-    <MemoryRouter>
-      <Libros />
-    </MemoryRouter>
-  );
+  renderConProviders(<Libros />);
 
   await waitFor(() => {
     expect(screen.getByText('Don Quijote de la Mancha')).toBeInTheDocument();
@@ -18,11 +14,7 @@ test('debe cargar los libros desde la API REST mock', async () => {
 });
 
 test('debe filtrar los libros por género', async () => {
-  render(
-    <MemoryRouter>
-      <Libros />
-    </MemoryRouter>
-  );
+  renderConProviders(<Libros />);
 
   await waitFor(() => {
     expect(screen.getByText('Don Quijote de la Mancha')).toBeInTheDocument();

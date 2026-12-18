@@ -1,13 +1,9 @@
-import { render, screen, waitFor } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { screen, waitFor } from '@testing-library/react';
+import { renderConProviders } from '../testUtils';
 import Usuarios from '../pages/Usuarios';
 
 test('debe cargar los usuarios con sus préstamos desde GraphQL', async () => {
-  render(
-    <MemoryRouter>
-      <Usuarios />
-    </MemoryRouter>
-  );
+  renderConProviders(<Usuarios />);
 
   await waitFor(() => {
     expect(screen.getByText('Camila Rojas')).toBeInTheDocument();
